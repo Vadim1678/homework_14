@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Аналізатор тексту</title>
+</head>
+<body>
+
+<h1 style="color: rgb(270, 70, 250);">Аналіз тексту</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <textarea name="text" rows="6" cols="90"
+              placeholder="Вставте текст тут">{{ text }}</textarea>
+    <br><br>
+    <button type="submit">Запустити аналіз</button>
+</form>
+
+{% if result %}
+<hr>
+<h3>Результати:</h3>
+<p>Слів: {{ words }}</p>
+<p>Символів: {{ characters }}</p>
+<p>Час читання: {{ reading_time }} секунд</p>
+{% endif %}
+
+</body>
+</html>
