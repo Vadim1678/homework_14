@@ -5,7 +5,7 @@ def index(request):
         text = request.POST.get('text', '')
         words = len(text.split())
         characters = len(text)
-        reading_time = words // 3
+        reading_time = words / 3
 
         return render(request, 'analyzer/index.html', {
             'text': text,
